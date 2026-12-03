@@ -1227,9 +1227,11 @@ void GhostGame::RenderSplashIntro() {
         DrawRectangle(0, 0, VIRTUAL_WIDTH, VIRTUAL_HEIGHT, Color{ 255, 255, 255, static_cast<unsigned char>(flash * 140) });
     }
 
+#ifndef __EMSCRIPTEN__
     const char* skipHint = "TAP OR PRESS SPACE TO SKIP";
     int shw = MeasureText(skipHint, 13);
     DrawText(skipHint, (VIRTUAL_WIDTH - shw) / 2, VIRTUAL_HEIGHT - 38, 13, Color{ 40, 80, 140, static_cast<unsigned char>(160 * alpha) });
+#endif
 }
 
 void GhostGame::RenderBottomBrandingFooter() const {
